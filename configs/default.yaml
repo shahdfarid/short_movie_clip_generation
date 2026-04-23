@@ -1,0 +1,45 @@
+project:
+  name: short_movie_clip_generation
+  theme: cinematic_micro_stories
+  output_root: outputs
+
+model:
+  model_id: damo-vilab/text-to-video-ms-1.7b
+  variant: fp16
+  dtype: float16
+  scheduler: default
+  enable_model_cpu_offload: true
+  enable_vae_slicing: true
+  enable_forward_chunking: true
+  width:
+  height:
+  num_frames: 16
+  num_inference_steps: 25
+  guidance_scale: 9.0
+  negative_prompt: "blurry, low quality, bad anatomy, flickering, inconsistent face, deformed hands, extra limbs, text, watermark, logo, static shot"
+
+runtime:
+  seed: 42
+  fps: 8
+  device: auto
+  save_frames: true
+  sample_every_n_frames_for_metrics: 2
+
+enhancements:
+  temporal_smoothing:
+    enabled: true
+    alpha: 0.18
+    adaptive: true
+    max_alpha: 0.30
+  semantic_alignment:
+    enabled: true
+    num_candidates: 2
+    guidance_scale_candidates: [8.0, 9.0]
+    prompt_suffix: "cinematic short film, smooth motion, temporally coherent subject, consistent identity, natural lighting, detailed environment, realistic camera movement"
+    preserve_original_prompt: true
+
+evaluation:
+  clip_model_id: openai/clip-vit-base-patch32
+  compute_lpips: true
+  lpips_resize: 256
+  compute_flow_warp_error: true
